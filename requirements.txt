@@ -1,0 +1,18 @@
+# Requirements.txt
+# Stock Control System Dependencies
+
+# For console version (no external dependencies):
+# python>=3.6
+
+# For Streamlit web frontend:
+streamlit>=1.28.0
+pandas>=1.5.0
+plotly>=5.0.0
+
+# Standard library modules used:
+# - json (data persistence)
+# - os (file operations)  
+# - sys (system operations)
+# - datetime (timestamps)
+# - uuid (unique ID generation)
+# - typing (type hints)

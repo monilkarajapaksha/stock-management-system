@@ -1,0 +1,101 @@
+[
+  {
+    "id": "d62f1d41",
+    "name": "Arduino Uno R3",
+    "category": "Microcontrollers",
+    "price": 25.99,
+    "quantity": 45,
+    "description": "Microcontroller board based on ATmega328P",
+    "min_stock": 10,
+    "created_at": "2025-09-10T09:08:26.288521",
+    "updated_at": "2025-09-10T09:08:26.562406"
+  },
+  {
+    "id": "e3289e07",
+    "name": "Raspberry Pi 4",
+    "category": "Single Board Computers",
+    "price": 75.0,
+    "quantity": 18,
+    "description": "4GB RAM version with quad-core processor",
+    "min_stock": 5,
+    "created_at": "2025-09-10T09:08:26.289907",
+    "updated_at": "2025-09-10T09:08:26.586844"
+  },
+  {
+    "id": "9776c118",
+    "name": "LED Strip 5m",
+    "category": "LEDs",
+    "price": 12.5,
+    "quantity": 27,
+    "description": "RGB LED strip with remote control",
+    "min_stock": 8,
+    "created_at": "2025-09-10T09:08:26.298363",
+    "updated_at": "2025-09-10T09:08:26.611373"
+  },
+  {
+    "id": "601fa1ab",
+    "name": "Servo Motor SG90",
+    "category": "Motors",
+    "price": 3.99,
+    "quantity": 85,
+    "description": "Micro servo motor 9g",
+    "min_stock": 20,
+    "created_at": "2025-09-10T09:08:26.308344",
+    "updated_at": "2025-09-10T09:08:26.637672"
+  },
+  {
+    "id": "d3bb7b66",
+    "name": "Ultrasonic Sensor HC-SR04",
+    "category": "Sensors",
+    "price": 2.5,
+    "quantity": 67,
+    "description": "Distance measuring sensor",
+    "min_stock": 15,
+    "created_at": "2025-09-10T09:08:26.319426",
+    "updated_at": "2025-09-10T09:08:26.660515"
+  },
+  {
+    "id": "f31087ca",
+    "name": "Breadboard 830 points",
+    "category": "Prototyping",
+    "price": 4.99,
+    "quantity": 35,
+    "description": "Solderless breadboard for prototyping",
+    "min_stock": 12,
+    "created_at": "2025-09-10T09:08:26.330638",
+    "updated_at": "2025-09-10T09:08:26.686329"
+  },
+  {
+    "id": "c86ae4fd",
+    "name": "Jumper Wires Male-Male",
+    "category": "Wiring",
+    "price": 1.99,
+    "quantity": 50,
+    "description": "Pack of 40 jumper wires",
+    "min_stock": 25,
+    "created_at": "2025-09-10T09:08:26.341978",
+    "updated_at": "2025-09-10T09:08:26.713525"
+  },
+  {
+    "id": "8980ff19",
+    "name": "Resistor Kit",
+    "category": "Electronic Components",
+    "price": 8.99,
+    "quantity": 16,
+    "description": "Assorted resistors 1/4W pack",
+    "min_stock": 5,
+    "created_at": "2025-09-10T09:08:26.353902",
+    "updated_at": "2025-09-10T09:44:33.961364"
+  },
+  {
+    "id": "8d24dfe3",
+    "name": "FSR sensors 2kg",
+    "category": "Sensors",
+    "price": 10.0,
+    "quantity": 6,
+    "description": "",
+    "min_stock": 2,
+    "created_at": "2025-09-10T19:29:33.897031",
+    "updated_at": "2025-09-10T19:29:33.897039"
+  }
+]

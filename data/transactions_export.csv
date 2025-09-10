@@ -1,0 +1,17 @@
+id,item_id,type,quantity,unit_price,total_amount,notes,timestamp
+bc2e205d,8980ff19,sale,2,8.99,17.98,Customer purchase,2025-09-10T09:08:26.742578
+cc76c7a4,c86ae4fd,sale,10,1.99,19.9,Customer purchase,2025-09-10T09:08:26.713286
+3ef0cf32,f31087ca,sale,5,4.99,24.950000000000003,Customer purchase,2025-09-10T09:08:26.686131
+66c84742,d3bb7b66,sale,8,2.5,20.0,Customer purchase,2025-09-10T09:08:26.660240
+5b0e421e,601fa1ab,sale,15,3.99,59.85,Customer purchase,2025-09-10T09:08:26.637412
+2c8a108b,9776c118,sale,3,12.5,37.5,Customer purchase,2025-09-10T09:08:26.611163
+e4139069,e3289e07,sale,2,75.0,150.0,Customer purchase,2025-09-10T09:08:26.586655
+50b8c58f,d62f1d41,sale,5,25.99,129.95,Customer purchase,2025-09-10T09:08:26.562192
+8d864e0b,8980ff19,purchase,15,8.0,120.0,Initial stock purchase,2025-09-10T09:08:26.539388
+53b2d79f,c86ae4fd,purchase,60,1.75,105.0,Initial stock purchase,2025-09-10T09:08:26.511501
+5a1f70fe,f31087ca,purchase,40,4.5,180.0,Initial stock purchase,2025-09-10T09:08:26.486994
+f58c355c,d3bb7b66,purchase,75,2.25,168.75,Initial stock purchase,2025-09-10T09:08:26.462090
+96d357f9,601fa1ab,purchase,100,3.5,350.0,Initial stock purchase,2025-09-10T09:08:26.438352
+40ff6a1b,9776c118,purchase,30,11.0,330.0,Initial stock purchase,2025-09-10T09:08:26.414647
+c5f1c769,e3289e07,purchase,20,70.0,1400.0,Initial stock purchase,2025-09-10T09:08:26.390608
+05fff22e,d62f1d41,purchase,50,24.5,1225.0,Initial stock purchase,2025-09-10T09:08:26.377316
