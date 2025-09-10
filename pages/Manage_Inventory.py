@@ -17,14 +17,14 @@ from modules.inventory import (
 )
 from modules.utils import format_currency
 
-st.set_page_config(page_title="Manage Inventory", page_icon="📝", layout="wide")
+st.set_page_config(page_title="Manage Inventory", page_icon="", layout="wide")
 
 def main():
-    st.title("📝 Inventory Management")
+    st.title("Inventory Management")
     st.markdown("Comprehensive inventory item management system")
     
     # Create tabs for different operations
-    tab1, tab2, tab3, tab4 = st.tabs(["➕ Add Item", "🔍 Search & Edit", "👁️ View All", "🗑️ Delete Item"])
+    tab1, tab2, tab3, tab4 = st.tabs([" Add Item", "Search & Edit", "View All", "Delete Item"])
     
     with tab1:
         add_item_section()
@@ -61,19 +61,19 @@ def add_item_section():
             if name and category and price > 0:
                 # Check if item already exists
                 if find_item_by_name(name):
-                    st.error(f"❌ Item '{name}' already exists in inventory!")
+                    st.error(f"Item '{name}' already exists in inventory!")
                 else:
                     is_valid, error_msg = validate_item_data(name, category, str(price), str(quantity), str(min_stock))
                     if is_valid:
                         item = create_item(name, category, price, quantity, description, min_stock)
                         if add_item_to_inventory(item):
-                            st.success(f"✅ Successfully added '{name}' to inventory! (ID: {item['id']})")
+                            st.success(f"Successfully added '{name}' to inventory! (ID: {item['id']})")
                         else:
-                            st.error("❌ Failed to add item to inventory")
+                            st.error("Failed to add item to inventory")
                     else:
-                        st.error(f"❌ Validation Error: {error_msg}")
+                        st.error(f"Validation Error: {error_msg}")
             else:
-                st.error("❌ Please fill in all required fields marked with *")
+                st.error("Please fill in all required fields marked with *")
 
 def search_edit_section():
     """Search and edit existing items."""
@@ -82,7 +82,7 @@ def search_edit_section():
     # Search controls
     col1, col2 = st.columns([3, 1])
     with col1:
-        search_term = st.text_input("🔍 Search by name or category", placeholder="Enter search term...")
+        search_term = st.text_input("Search by name or category", placeholder="Enter search term...")
     with col2:
         search_field = st.selectbox("Search in", ["name", "category"])
     
@@ -93,7 +93,7 @@ def search_edit_section():
             st.success(f"Found {len(results)} item(s) matching '{search_term}'")
             
             for item in results:
-                with st.expander(f"📦 {item['name']} - {item['category']} (Stock: {item['quantity']})"):
+                with st.expander(f"{item['name']} - {item['category']} (Stock: {item['quantity']})"):
                     edit_item_form(item)
         else:
             st.info("No items found matching your search criteria")
@@ -115,17 +115,17 @@ def edit_item_form(item):
             new_description = st.text_area("Description", value=item.get('description', ''))
         
         # Current info
-        st.info(f"📊 Current Stock: {item['quantity']} | Total Value: {format_currency(item['quantity'] * item['price'])} | ID: {item['id']}")
+        st.info(f"Current Stock: {item['quantity']} | Total Value: {format_currency(item['quantity'] * item['price'])} | ID: {item['id']}")
         
         col_update, col_cancel = st.columns([1, 1])
         
         with col_update:
-            update_submit = st.form_submit_button("💾 Update Item", type="primary")
+            update_submit = st.form_submit_button("Update Item", type="primary")
         
         if update_submit:
             # Check if name is changing and already exists
             if new_name != item['name'] and find_item_by_name(new_name):
-                st.error("❌ An item with this name already exists!")
+                st.error("An item with this name already exists!")
             else:
                 updates = {
                     'name': new_name,
@@ -136,10 +136,10 @@ def edit_item_form(item):
                 }
                 
                 if update_item(item['id'], updates):
-                    st.success("✅ Item updated successfully!")
+                    st.success("Item updated successfully!")
                     st.rerun()
                 else:
-                    st.error("❌ Failed to update item")
+                    st.error("Failed to update item")
 
 def view_all_section():
     """View all inventory items."""
@@ -205,7 +205,7 @@ def view_all_section():
         )
         
         # Export option
-        if st.button("📥 Export to CSV"):
+        if st.button("Export to CSV"):
             csv = df.to_csv(index=False)
             st.download_button(
                 label="Download CSV",
@@ -214,12 +214,12 @@ def view_all_section():
                 mime="text/csv"
             )
     else:
-        st.info("📭 No items in inventory. Use the 'Add Item' tab to get started!")
+        st.info("No items in inventory. Use the 'Add Item' tab to get started!")
 
 def delete_item_section():
     """Delete items from inventory."""
     st.subheader("Delete Item from Inventory")
-    st.warning("⚠️ **Warning**: This action cannot be undone!")
+    st.warning("**Warning**: This action cannot be undone!")
     
     items = get_all_items()
     
@@ -262,14 +262,14 @@ def delete_item_section():
                 )
                 
                 if confirm_name == item['name']:
-                    if st.button("🗑️ Permanently Delete Item", type="secondary"):
+                    if st.button("Permanently Delete Item", type="secondary"):
                         if delete_item(item_id):
-                            st.success(f"✅ Item '{item['name']}' has been permanently deleted from inventory!")
+                            st.success(f" Item '{item['name']}' has been permanently deleted from inventory!")
                             st.rerun()
                         else:
-                            st.error("❌ Failed to delete item")
+                            st.error("Failed to delete item")
                 elif confirm_name:
-                    st.error("❌ Item name doesn't match. Please type the exact name.")
+                    st.error("Item name doesn't match. Please type the exact name.")
     else:
         st.info("📭 No items available to delete.")
 

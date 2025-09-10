@@ -1,8 +1,6 @@
 """
 Inventory Management Module
 
-Contains functions for managing inventory items.
-Implements functional programming principles with pure functions where possible.
 """
 
 from typing import Dict, List, Optional, Tuple

@@ -19,14 +19,14 @@ from modules.transactions import (
 )
 from modules.utils import format_currency
 
-st.set_page_config(page_title="Transactions", page_icon="💰", layout="wide")
+st.set_page_config(page_title="Transactions", page_icon="�", layout="wide")
 
 def main():
-    st.title("💰 Transaction Management")
+    st.title("Transaction Management")
     st.markdown("Process purchases (stock in) and sales (stock out) transactions")
     
     # Create tabs for different transaction types
-    tab1, tab2, tab3 = st.tabs(["📦 Purchase (Stock In)", "📤 Sale (Stock Out)", "📋 Transaction History"])
+    tab1, tab2, tab3 = st.tabs(["Purchase (Stock In)", "Sale (Stock Out)", "Transaction History"])
     
     with tab1:
         purchase_section()
@@ -39,8 +39,7 @@ def main():
 
 def purchase_section():
     """Handle purchase transactions (stock in)."""
-    st.subheader("📦 Purchase Items (Stock In)")
-    st.info("Use this section to record incoming inventory from suppliers or purchases")
+    st.subheader("Purchase Items (Stock In)")
     
     items = get_all_items()
     
@@ -51,8 +50,7 @@ def purchase_section():
             
             selected_item = st.selectbox(
                 "Select Item to Purchase",
-                [""] + list(item_options.keys()),
-                help="Choose the item you want to add stock for"
+                [""] + list(item_options.keys())
             )
             
             if selected_item:
@@ -65,56 +63,45 @@ def purchase_section():
                     quantity = st.number_input(
                         "Quantity to Purchase",
                         min_value=1,
-                        value=1,
-                        help="Number of units to add to inventory"
+                        value=1
                     )
                     
                     unit_price = st.number_input(
                         "Unit Purchase Price ($)",
                         min_value=0.01,
-                        format="%.2f",
-                        help="Cost per unit from supplier"
+                        format="%.2f"
                     )
                 
                 with col2:
                     notes = st.text_area(
                         "Purchase Notes (Optional)",
-                        placeholder="Supplier info, invoice number, delivery date, etc.",
-                        help="Additional information about this purchase"
+                        placeholder="Supplier info, invoice number, delivery date, etc."
                     )
                     
                     if quantity and unit_price:
                         total_cost = quantity * unit_price
-                        st.metric("💰 Total Purchase Cost", format_currency(total_cost))
-                        st.metric("📈 New Stock Level", item['quantity'] + quantity)
-            
-            submit = st.form_submit_button("🛒 Process Purchase", type="primary")
-            
+                        st.metric("Total Purchase Cost", format_currency(total_cost))
+                        st.metric("New Stock Level", item['quantity'] + quantity)
+
+            submit = st.form_submit_button("Process Purchase", type="primary")
+
             if submit and selected_item:
                 if quantity and unit_price:
-                    is_valid, error_msg = validate_transaction_data(str(quantity), str(unit_price))
-                    if is_valid:
-                        success, message = process_purchase(item_id, quantity, unit_price, notes)
-                        if success:
-                            st.success(f"✅ {message}")
-                            st.balloons()
-                        else:
-                            st.error(f"❌ {message}")
+                    success, message = process_purchase(item_id, quantity, unit_price, notes)
+                    if success:
+                        st.success(message)
                     else:
-                        st.error(f"❌ Validation Error: {error_msg}")
+                        st.error(message)
                 else:
-                    st.error("❌ Please enter valid quantity and price")
+                    st.error("Please enter valid quantity and price")
             elif submit:
-                st.error("❌ Please select an item first")
+                st.error("Please select an item first")
     else:
-        st.warning("📭 No items available for purchase. Please add items to inventory first.")
-        if st.button("➕ Add New Item"):
-            st.switch_page("pages/02_📝_Manage_Inventory.py")
+        st.warning("No items available for purchase. Please add items to inventory first.")
 
 def sale_section():
     """Handle sale transactions (stock out)."""
-    st.subheader("📤 Sell Items (Stock Out)")
-    st.info("Use this section to record sales or issue items from inventory")
+    st.subheader("Sell Items (Stock Out)")
     
     # Get items with available stock
     all_items = get_all_items()
@@ -127,8 +114,7 @@ def sale_section():
             
             selected_item = st.selectbox(
                 "Select Item to Sell",
-                [""] + list(item_options.keys()),
-                help="Choose the item you want to sell or issue"
+                [""] + list(item_options.keys())
             )
             
             if selected_item:
@@ -143,61 +129,51 @@ def sale_section():
                         f"Quantity to Sell (Max: {max_quantity})",
                         min_value=1,
                         max_value=max_quantity,
-                        value=1,
-                        help=f"Maximum available: {max_quantity} units"
+                        value=1
                     )
                     
                     unit_price = st.number_input(
                         "Unit Sale Price ($)",
                         min_value=0.01,
                         value=float(item['price']),
-                        format="%.2f",
-                        help="Selling price per unit"
+                        format="%.2f"
                     )
                 
                 with col2:
                     notes = st.text_area(
                         "Sale Notes (Optional)",
-                        placeholder="Customer info, order number, delivery details, etc.",
-                        help="Additional information about this sale"
+                        placeholder="Customer info, order number, delivery details, etc."
                     )
                     
                     if quantity and unit_price:
                         total_revenue = quantity * unit_price
-                        st.metric("💰 Total Sale Revenue", format_currency(total_revenue))
-                        st.metric("📉 Remaining Stock", max_quantity - quantity)
+                        st.metric("Total Sale Revenue", format_currency(total_revenue))
+                        st.metric("Remaining Stock", max_quantity - quantity)
                         
                         # Profit calculation
                         profit_per_unit = unit_price - item['price']
                         total_profit = profit_per_unit * quantity
-                        profit_color = "normal" if total_profit >= 0 else "inverse"
-                        st.metric("📊 Estimated Profit", format_currency(total_profit), delta_color=profit_color)
+                        st.metric("Estimated Profit", format_currency(total_profit))
             
-            submit = st.form_submit_button("💸 Process Sale", type="primary")
+            submit = st.form_submit_button("Process Sale", type="primary")
             
             if submit and selected_item:
                 if quantity and unit_price:
-                    is_valid, error_msg = validate_transaction_data(str(quantity), str(unit_price))
-                    if is_valid:
-                        success, message = process_sale(item_id, quantity, unit_price, notes)
-                        if success:
-                            st.success(f"✅ {message}")
-                            st.balloons()
-                        else:
-                            st.error(f"❌ {message}")
+                    success, message = process_sale(item_id, quantity, unit_price, notes)
+                    if success:
+                        st.success(message)
                     else:
-                        st.error(f"❌ Validation Error: {error_msg}")
+                        st.error(message)
                 else:
-                    st.error("❌ Please enter valid quantity and price")
+                    st.error("Please enter valid quantity and price")
             elif submit:
-                st.error("❌ Please select an item first")
+                st.error("Please select an item first")
     else:
-        st.warning("📭 No items with available stock for sale.")
-        st.info("💡 Process some purchases first to add stock, or check if all items are out of stock.")
+        st.warning("No items with available stock for sale.")
 
 def transaction_history_section():
     """Display transaction history and analytics."""
-    st.subheader("📋 Transaction History")
+    st.subheader("Transaction History")
     
     transactions = get_all_transactions()
     
@@ -216,28 +192,23 @@ def transaction_history_section():
         with col2:
             st.metric(
                 "Total Sales Revenue",
-                format_currency(totals['total_sales_amount']),
-                f"{totals['total_sales_count']} sales"
+                format_currency(totals['total_sales_amount'])
             )
         
         with col3:
             st.metric(
                 "Total Purchase Cost",
-                format_currency(totals['total_purchases_amount']),
-                f"{totals['total_purchases_count']} purchases"
+                format_currency(totals['total_purchases_amount'])
             )
         
         with col4:
-            net_amount = totals['net_amount']
-            delta_color = "normal" if net_amount >= 0 else "inverse"
             st.metric(
                 "Net Amount",
-                format_currency(net_amount),
-                delta_color=delta_color
+                format_currency(totals['net_amount'])
             )
         
         # Filters
-        st.markdown("### 🔍 Filter Transactions")
+        st.markdown("### Filter Transactions")
         
         col1, col2, col3, col4 = st.columns(4)
         
@@ -309,7 +280,7 @@ def transaction_history_section():
             
             # Transaction analytics
             if len(display_transactions) > 1:
-                st.markdown("### 📊 Transaction Analytics")
+                st.markdown("### Transaction Analytics")
                 
                 col1, col2 = st.columns(2)
                 
@@ -322,10 +293,8 @@ def transaction_history_section():
                             x='date',
                             y='count',
                             color='type',
-                            title="Daily Transaction Volume",
-                            color_discrete_map={'purchase': '#1f77b4', 'sale': '#ff7f0e'}
+                            title="Daily Transaction Volume"
                         )
-                        fig.update_xaxes(tickangle=45)
                         st.plotly_chart(fig, use_container_width=True)
                 
                 with col2:
@@ -338,11 +307,10 @@ def transaction_history_section():
                         title="Transaction Amounts Over Time",
                         markers=True
                     )
-                    fig.update_xaxes(tickangle=45)
                     st.plotly_chart(fig, use_container_width=True)
             
             # Export option
-            if st.button("📥 Export Filtered Transactions"):
+            if st.button("Export Filtered Transactions"):
                 csv = df.to_csv(index=False)
                 st.download_button(
                     label="Download CSV",
@@ -353,7 +321,7 @@ def transaction_history_section():
         else:
             st.info("No transactions match the selected filters.")
     else:
-        st.info("📭 No transactions recorded yet. Start by processing some purchases or sales!")
+        st.info("No transactions recorded yet. Start by processing some purchases or sales!")
 
 if __name__ == "__main__":
     main()

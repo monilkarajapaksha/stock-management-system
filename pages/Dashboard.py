@@ -16,10 +16,10 @@ from modules.inventory import get_all_items, get_inventory_summary, get_low_stoc
 from modules.transactions import get_all_transactions, calculate_transaction_totals
 from modules.utils import format_currency
 
-st.set_page_config(page_title="Dashboard", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Dashboard", page_icon="", layout="wide")
 
 def main():
-    st.title("📊 Dashboard")
+    st.title("Dashboard")
     st.markdown("Real-time analytics and visual insights for your inventory")
     
     # Get data
@@ -30,7 +30,7 @@ def main():
     transactions = get_all_transactions()
     
     # Key Performance Indicators
-    st.subheader("🎯 Key Performance Indicators")
+    st.subheader("Key Performance Indicators")
     
     col1, col2, col3, col4 = st.columns(4)
     
@@ -65,46 +65,9 @@ def main():
             delta_color="normal" if net_revenue >= 0 else "inverse"
         )
     
-    # Visual Analytics
-    if items:
-        col1, col2 = st.columns(2)
-        
-        with col1:
-            st.subheader("📈 Inventory Value by Category")
-            df = pd.DataFrame(items)
-            df['total_value'] = df['quantity'] * df['price']
-            category_values = df.groupby('category')['total_value'].sum().reset_index()
-            
-            if not category_values.empty:
-                fig = px.pie(
-                    category_values, 
-                    values='total_value', 
-                    names='category',
-                    title="Value Distribution by Category"
-                )
-                fig.update_traces(textposition='inside', textinfo='percent+label')
-                st.plotly_chart(fig, use_container_width=True)
-            else:
-                st.info("No category data available")
-        
-        with col2:
-            st.subheader("📊 Stock Levels Overview")
-            df_stock = df.head(10).copy()  # Top 10 items
-            fig = px.bar(
-                df_stock, 
-                x='name', 
-                y='quantity',
-                title="Top 10 Items by Quantity",
-                color='quantity',
-                color_continuous_scale='viridis'
-            )
-            fig.update_xaxes(tickangle=45)
-            fig.update_layout(xaxis_title="Item Name", yaxis_title="Quantity")
-            st.plotly_chart(fig, use_container_width=True)
-    
     # Transaction Analysis
     if transactions:
-        st.subheader("💰 Transaction Analysis")
+        st.subheader("Transaction Analysis")
         
         col1, col2 = st.columns(2)
         
@@ -144,7 +107,7 @@ def main():
             st.plotly_chart(fig, use_container_width=True)
         
         # Financial summary
-        st.subheader("💵 Financial Summary")
+        st.subheader(" Financial Summary")
         
         col1, col2, col3 = st.columns(3)
         
@@ -174,8 +137,8 @@ def main():
     
     # Low Stock Alerts
     if low_stock_items:
-        st.subheader("⚠️ Low Stock Alerts")
-        st.error(f"🚨 {len(low_stock_items)} items are below minimum stock level!")
+        st.subheader("Low Stock Alerts")
+        st.error(f"{len(low_stock_items)} items are below minimum stock level!")
         
         df_low_stock = pd.DataFrame(low_stock_items)
         df_low_stock['shortage'] = df_low_stock['min_stock'] - df_low_stock['quantity']
@@ -201,28 +164,7 @@ def main():
             use_container_width=True
         )
     else:
-        st.success("✅ All items are above minimum stock levels!")
-    
-    # Quick Actions
-    st.subheader("⚡ Quick Actions")
-    
-    col1, col2, col3, col4 = st.columns(4)
-    
-    with col1:
-        if st.button("📝 Add New Item", use_container_width=True):
-            st.switch_page("pages/02_📝_Manage_Inventory.py")
-    
-    with col2:
-        if st.button("💰 New Transaction", use_container_width=True):
-            st.switch_page("pages/03_💰_Transactions.py")
-    
-    with col3:
-        if st.button("📋 Generate Report", use_container_width=True):
-            st.switch_page("pages/04_📋_Reports.py")
-    
-    with col4:
-        if st.button("🔄 Refresh Data", use_container_width=True):
-            st.rerun()
+        st.success("All items are above minimum stock levels!")
 
 if __name__ == "__main__":
     main()

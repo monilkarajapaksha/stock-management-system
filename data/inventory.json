@@ -4,33 +4,33 @@
     "name": "Arduino Uno R3",
     "category": "Microcontrollers",
     "price": 25.99,
-    "quantity": 45,
+    "quantity": 46,
     "description": "Microcontroller board based on ATmega328P",
     "min_stock": 10,
     "created_at": "2025-09-10T09:08:26.288521",
-    "updated_at": "2025-09-10T09:08:26.562406"
+    "updated_at": "2025-09-10T20:12:02.222331"
   },
   {
     "id": "e3289e07",
     "name": "Raspberry Pi 4",
     "category": "Single Board Computers",
     "price": 75.0,
-    "quantity": 18,
+    "quantity": 19,
     "description": "4GB RAM version with quad-core processor",
     "min_stock": 5,
     "created_at": "2025-09-10T09:08:26.289907",
-    "updated_at": "2025-09-10T09:08:26.586844"
+    "updated_at": "2025-09-10T21:04:28.116690"
   },
   {
     "id": "9776c118",
     "name": "LED Strip 5m",
     "category": "LEDs",
     "price": 12.5,
-    "quantity": 27,
+    "quantity": 28,
     "description": "RGB LED strip with remote control",
     "min_stock": 8,
     "created_at": "2025-09-10T09:08:26.298363",
-    "updated_at": "2025-09-10T09:08:26.611373"
+    "updated_at": "2025-09-10T20:12:16.475850"
   },
   {
     "id": "601fa1ab",
@@ -70,11 +70,11 @@
     "name": "Jumper Wires Male-Male",
     "category": "Wiring",
     "price": 1.99,
-    "quantity": 50,
+    "quantity": 49,
     "description": "Pack of 40 jumper wires",
     "min_stock": 25,
     "created_at": "2025-09-10T09:08:26.341978",
-    "updated_at": "2025-09-10T09:08:26.713525"
+    "updated_at": "2025-09-10T20:12:29.861593"
   },
   {
     "id": "8980ff19",
@@ -94,8 +94,8 @@
     "price": 10.0,
     "quantity": 6,
     "description": "",
-    "min_stock": 2,
+    "min_stock": 3,
     "created_at": "2025-09-10T19:29:33.897031",
-    "updated_at": "2025-09-10T19:29:33.897039"
+    "updated_at": "2025-09-10T21:04:04.851752"
   }
 ]
